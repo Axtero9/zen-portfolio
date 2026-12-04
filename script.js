@@ -182,10 +182,10 @@ const WORK_DATA = {
   contents: {
     cols: 4,
     items: [
-      { id: "1F7k8mGLZPBZJvis_un3TEq2VpEXQsYDi", type: "folder", tag: "1. Contents", title: "Creators", desc: "Creator edits & reels." },
-      { id: "1c0rhoXD38K9-2Zq-ZDh1rDvEX-djDA9V", type: "folder", tag: "1. Contents", title: "Gym", desc: "Fitness & energy cuts." },
-      { id: "1TC90fFOj-N_s7N2lRKHXdX7MAUWBGRdm", type: "folder", tag: "1. Contents", title: "Store", desc: "Brand & store visuals." },
-      { id: "1kHq0zXmBh-ZlOfDah-amxC1RroY9WC1k", type: "folder", tag: "1. Contents", title: "Other", desc: "Misc creative edits." },
+      { id: "1DyuGHXbmWaSZzvg3OTfgZJ_5eHoFdc85", type: "file", tag: "1. Contents", title: "Creators", desc: "Creator edits & reels." },
+      { id: "1-fj9cwLRH5BGV4RwJLeMAJnYjhTb7iKJ", type: "file", tag: "1. Contents", title: "Gym", desc: "Fitness & energy cuts." },
+      { id: "1FE9HFg6L1mbHh0AUjCMWWDSp-vq0K5wC", type: "file", tag: "1. Contents", title: "Store", desc: "Brand & store visuals." },
+      { id: "1amNp4YovCM1zdaVqePJ3la4Kf0yYf1-_", type: "file", tag: "1. Contents", title: "Other", desc: "Misc creative edits." },
     ],
   },
   music: {
