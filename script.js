@@ -177,59 +177,122 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// Portfolio Work categories & Google Drive /preview embeds (streams directly from Drive)
+// Portfolio Work categories (sequence & columns from notebook) + Popup Modal
 const WORK_DATA = {
-  music: [
-    { id: "17gzUKcGvUhVJ3KSzYxXLceI6RBNbZakb", tag: "Music Video", title: "Free Verse", desc: "Editorial cut & rhythm." },
-    { id: "1Wo0X2KjCkZWNltPAlB0pOjJ6y8KBdd4G", tag: "Music Video", title: "XDG", desc: "Visual pacing & grade." },
-    { id: "1fz42fyeEbKc_572ieROEcMHvcvBQQ4CF", tag: "Music Video", title: "Ashu Music × Mini Killer", desc: "4K60 music video edit." },
-  ],
-  fashion: [
-    { id: "1uBsr93EwygLWHBNuTFhOgXvCRgV0R36a", tag: "AI Fashion", title: "Look 01", desc: "Looping editorial visual." },
-    { id: "1PakW_bXG6uAJShq51loV0LBn4NUyCYFd", tag: "AI Fashion", title: "Look 02", desc: "Looping editorial visual." },
-    { id: "1CHUNN0x_f7_VkcEqqeY0tS3g6tYAherA", tag: "AI Fashion", title: "Look 03", desc: "Looping editorial visual." },
-  ],
-  motion: [
-    { id: "1PVWvwVwQx3Siv3gI_zaVBCm_mnfQolmN", tag: "AI Visual & Motion", title: "Motion 01", desc: "Looping motion study." },
-    { id: "1QViYO8H1khkWFpINCYuqjDuIoZduVKPS", tag: "AI Visual & Motion", title: "Motion 02", desc: "Looping motion study." },
-    { id: "1x55QVUmyXl9wuTCh9sG889mCSqSodoAF", tag: "AI Visual & Motion", title: "Motion 03", desc: "Looping motion study." },
-  ],
-  commercial: [
-    { id: "1BFhXd_FkYG0zSRqAB8MnHDLgMfrTt6sa", tag: "AI Product Commercial", title: "Cap Commercial", desc: "Product spot & sound." },
-  ],
-  story: [
-    { id: "1evhFByNYvgN8oeKdeQAYTek6MeYek01i", tag: "Visual Storytelling", title: "Joh Ishq Hua", desc: "Narrative cut & mood." },
-    { id: "13e2dz-7YubolMV9FBiH92St4xK-g56V-", tag: "Visual Storytelling", title: "Khali Ghar", desc: "Storytelling & grade." },
-    { id: "1Qot2rifmc_JkpGwsZTdIR0DZzUeWqfx9", tag: "Visual Storytelling", title: "Talha Anjum", desc: "Editorial visual piece." },
-  ],
+  contents: {
+    cols: 4,
+    items: [
+      { id: "1F7k8mGLZPBZJvis_un3TEq2VpEXQsYDi", type: "folder", tag: "1. Contents", title: "Creators", desc: "Creator edits & reels." },
+      { id: "1c0rhoXD38K9-2Zq-ZDh1rDvEX-djDA9V", type: "folder", tag: "1. Contents", title: "Gym", desc: "Fitness & energy cuts." },
+      { id: "1TC90fFOj-N_s7N2lRKHXdX7MAUWBGRdm", type: "folder", tag: "1. Contents", title: "Store", desc: "Brand & store visuals." },
+      { id: "1kHq0zXmBh-ZlOfDah-amxC1RroY9WC1k", type: "folder", tag: "1. Contents", title: "Other", desc: "Misc creative edits." },
+    ],
+  },
+  music: {
+    cols: 3,
+    items: [
+      { id: "17gzUKcGvUhVJ3KSzYxXLceI6RBNbZakb", type: "file", tag: "2. Music Videos", title: "Free Verse", desc: "Editorial cut & rhythm." },
+      { id: "1Wo0X2KjCkZWNltPAlB0pOjJ6y8KBdd4G", type: "file", tag: "2. Music Videos", title: "XDG", desc: "Visual pacing & grade." },
+      { id: "1fz42fyeEbKc_572ieROEcMHvcvBQQ4CF", type: "file", tag: "2. Music Videos", title: "Ashu Music × Mini Killer", desc: "4K60 music video edit." },
+    ],
+  },
+  fashion: {
+    cols: 4,
+    items: [
+      { id: "1uBsr93EwygLWHBNuTFhOgXvCRgV0R36a", type: "file", tag: "3. AI Fashion", title: "Look 01", desc: "Looping editorial visual." },
+      { id: "1PakW_bXG6uAJShq51loV0LBn4NUyCYFd", type: "file", tag: "3. AI Fashion", title: "Look 02", desc: "Looping editorial visual." },
+      { id: "1CHUNN0x_f7_VkcEqqeY0tS3g6tYAherA", type: "file", tag: "3. AI Fashion", title: "Look 03", desc: "Looping editorial visual." },
+      { id: "14rdj_KTG2nw3EBqmHoaJS7fEAgH9F6TN", type: "file", tag: "3. AI Fashion", title: "Look 04", desc: "Looping editorial visual." },
+    ],
+  },
+  motion: {
+    cols: 2,
+    items: [
+      { id: "1PVWvwVwQx3Siv3gI_zaVBCm_mnfQolmN", type: "file", tag: "4. AI Visual & Motion", title: "Motion 01", desc: "Looping motion study." },
+      { id: "1QViYO8H1khkWFpINCYuqjDuIoZduVKPS", type: "file", tag: "4. AI Visual & Motion", title: "Motion 02", desc: "Looping motion study." },
+      { id: "1x55QVUmyXl9wuTCh9sG889mCSqSodoAF", type: "file", tag: "4. AI Visual & Motion", title: "Motion 03", desc: "Looping motion study." },
+      { id: "1Z4eZzCF4DJDYm5sY_4IW9t6PW63nfGuZ", type: "file", tag: "4. AI Visual & Motion", title: "Motion 04", desc: "Looping motion study." },
+    ],
+  },
+  commercial: {
+    cols: 3,
+    items: [
+      { id: "1BFhXd_FkYG0zSRqAB8MnHDLgMfrTt6sa", type: "file", tag: "5. AI Commercial", title: "Cap Commercial", desc: "AI product spot & sound." },
+    ],
+  },
+  story: {
+    cols: 3,
+    items: [
+      { id: "1evhFByNYvgN8oeKdeQAYTek6MeYek01i", type: "file", tag: "6. Visual Storytelling", title: "Joh Ishq Hua", desc: "Narrative cut & mood." },
+      { id: "13e2dz-7YubolMV9FBiH92St4xK-g56V-", type: "file", tag: "6. Visual Storytelling", title: "Khali Ghar", desc: "Storytelling & grade." },
+      { id: "1Qot2rifmc_JkpGwsZTdIR0DZzUeWqfx9", type: "file", tag: "6. Visual Storytelling", title: "Talha Anjum", desc: "Editorial visual piece." },
+    ],
+  },
 };
 
 const workGrid = document.getElementById("workGrid");
 const workTabs = Array.from(document.querySelectorAll(".work-tab"));
+const videoModal = document.getElementById("videoModal");
+const modalBackdrop = document.getElementById("modalBackdrop");
+const modalClose = document.getElementById("modalClose");
+const modalIframe = document.getElementById("modalIframe");
+const modalTitle = document.getElementById("modalTitle");
+const modalTag = document.getElementById("modalTag");
+
+function openVideoModal(item) {
+  modalTag.textContent = item.tag;
+  modalTitle.textContent = item.title;
+  modalIframe.src =
+    item.type === "folder"
+      ? `https://drive.google.com/embeddedfolderview?id=${item.id}#grid`
+      : `https://drive.google.com/file/d/${item.id}/preview`;
+  videoModal.classList.add("is-open");
+  videoModal.setAttribute("aria-hidden", "false");
+}
+
+function closeVideoModal() {
+  videoModal.classList.remove("is-open");
+  videoModal.setAttribute("aria-hidden", "true");
+  modalIframe.src = "";
+}
+
+modalClose.addEventListener("click", closeVideoModal);
+modalBackdrop.addEventListener("click", closeVideoModal);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && videoModal.classList.contains("is-open")) {
+    closeVideoModal();
+  }
+});
 
 function renderWorkCategory(cat) {
-  const items = WORK_DATA[cat] || [];
-  workGrid.innerHTML = items
+  const group = WORK_DATA[cat] || WORK_DATA.contents;
+  workGrid.className = "work-grid" + (group.cols === 4 ? " cols-4" : group.cols === 2 ? " cols-2" : "");
+  workGrid.innerHTML = group.items
     .map(
-      (item) => `
-      <article class="glass-card work-card">
+      (item, idx) => `
+      <button class="glass-card work-card" type="button" data-idx="${idx}">
         <div class="work-thumb">
-          <iframe
-            src="https://drive.google.com/file/d/${item.id}/preview"
-            allow="autoplay; fullscreen"
-            loading="lazy"
-            title="${item.title}"
-          ></iframe>
+          <span class="work-play-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.5 6.4c0-.8.88-1.28 1.55-.84l8.4 5.6a1 1 0 0 1 0 1.68l-8.4 5.6A1 1 0 0 1 8.5 17.6V6.4z" />
+            </svg>
+          </span>
         </div>
         <div class="work-meta">
           <span class="work-tag">${item.tag}</span>
           <h3>${item.title}</h3>
           <p>${item.desc}</p>
         </div>
-      </article>
+      </button>
     `
     )
     .join("");
+
+  workGrid.querySelectorAll(".work-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      openVideoModal(group.items[Number(card.dataset.idx)]);
+    });
+  });
 }
 
 workTabs.forEach((tab) => {
@@ -244,7 +307,7 @@ workTabs.forEach((tab) => {
   });
 });
 
-renderWorkCategory("music");
+renderWorkCategory("contents");
 
 // Copy email helper in Contact section
 const copyEmailBtn = document.getElementById("copyEmailBtn");
