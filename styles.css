@@ -757,14 +757,27 @@ body {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin-top: 18px;
+}
+
+.work-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.work-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 680px;
 }
 
 .work-card {
   overflow: hidden;
   text-align: left;
-  padding: 12px;
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  font-family: var(--font-text);
+  color: inherit;
 }
 
 .work-thumb {
@@ -772,16 +785,32 @@ body {
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   overflow: hidden;
-  background: #101214;
+  background: linear-gradient(135deg, rgba(44, 48, 52, 0.85) 0%, rgba(16, 18, 20, 0.95) 100%);
+  display: grid;
+  place-items: center;
 }
 
-.work-thumb iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
+.work-play-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(246, 244, 239, 0.9);
+  color: #16181a;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.work-card:hover .work-play-badge {
+  transform: scale(1.1);
+}
+
+.work-play-badge svg {
+  width: 16px;
+  height: 16px;
 }
 
 .thumb-1 {
@@ -1053,10 +1082,13 @@ body {
     font-size: 11.5px;
   }
 
-  .work-grid {
+  .work-grid,
+  .work-grid.cols-4,
+  .work-grid.cols-2 {
     grid-template-columns: 1fr;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 12px;
+    max-width: 100%;
   }
 
   .work-card {
@@ -1139,6 +1171,105 @@ body {
   .nav-links a {
     font-size: 11.5px;
   }
+}
+
+/* Video Popup Modal */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-apple);
+}
+
+.video-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 12, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.video-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 1100px);
+  height: min(84dvh, 720px);
+  border-radius: 24px;
+  background: rgba(20, 22, 25, 0.92);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.video-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(246, 244, 239, 0.12);
+}
+
+.modal-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.video-modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-apple);
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.video-modal-body {
+  flex: 1;
+  background: #000000;
+}
+
+.video-modal-body iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
