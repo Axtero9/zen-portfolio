@@ -1,19 +1,19 @@
 :root {
-  --bg: #2a1f33;
-  --surface: rgba(34, 24, 42, 0.42);
-  --surface-hover: rgba(46, 32, 56, 0.58);
-  --text-primary: #fff9f5;
-  --text-secondary: rgba(255, 242, 236, 0.82);
-  --text-tertiary: rgba(255, 232, 224, 0.62);
-  --border: rgba(255, 255, 255, 0.2);
-  --border-strong: rgba(255, 255, 255, 0.34);
-  --accent: #ffb08a;
-  --accent-soft: rgba(255, 176, 138, 0.32);
-  --shadow-sm: 0 8px 24px rgba(16, 10, 24, 0.22);
+  --bg: #f6f9fd;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-hover: rgba(255, 255, 255, 0.92);
+  --text-primary: #1d1d1f;
+  --text-secondary: #53606e;
+  --text-tertiary: #7d8a99;
+  --border: rgba(255, 255, 255, 0.85);
+  --border-strong: rgba(122, 166, 214, 0.35);
+  --accent: #3d7bbd;
+  --accent-soft: rgba(61, 123, 189, 0.22);
+  --shadow-sm: 0 4px 16px rgba(68, 112, 160, 0.08);
   --shadow-lg:
-    0 24px 60px rgba(16, 10, 24, 0.38),
-    0 6px 18px rgba(16, 10, 24, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 20px 50px rgba(68, 112, 160, 0.14),
+    0 4px 14px rgba(68, 112, 160, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
   --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
@@ -34,48 +34,14 @@ body {
   overflow: hidden;
   background-color: var(--bg);
   background-image:
-    linear-gradient(180deg, rgba(46, 30, 58, 0.42) 0%, rgba(74, 42, 62, 0.25) 45%, rgba(36, 24, 48, 0.55) 100%),
-    url("bg.jpg");
-  background-size: cover;
-  background-position: center center;
+    radial-gradient(circle at 88% 12%, rgba(128, 174, 224, 0.82) 0%, rgba(128, 174, 224, 0) 46%),
+    radial-gradient(circle at 12% 88%, rgba(132, 178, 226, 0.78) 0%, rgba(132, 178, 226, 0) 48%),
+    linear-gradient(135deg, #f9fcff 0%, #ffffff 48%, #e4effa 100%);
   color: var(--text-primary);
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-/* Fullscreen 16:9 cover background video */
-.video-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.video-bg iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100vw, 177.78dvh);
-  height: max(100dvh, 56.25vw);
-  transform: translate(-50%, -50%);
-  border: 0;
-  pointer-events: none;
-}
-
-.video-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(28, 18, 36, 0.36) 0%,
-    rgba(42, 24, 44, 0.22) 45%,
-    rgba(24, 16, 34, 0.5) 100%
-  );
 }
 
 /* Soft, slow-breathing ambient background */
@@ -100,32 +66,32 @@ body {
   height: 54vw;
   max-width: 700px;
   max-height: 700px;
-  top: -14%;
-  left: 10%;
-  background: radial-gradient(circle, rgba(255, 168, 132, 0.35) 0%, rgba(255, 168, 132, 0) 70%);
+  top: -16%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(132, 178, 226, 0.58) 0%, rgba(132, 178, 226, 0) 70%);
   animation: drift-1 18s ease-in-out infinite alternate;
 }
 
 .orb-2 {
-  width: 48vw;
-  height: 48vw;
-  max-width: 620px;
-  max-height: 620px;
-  bottom: -16%;
-  right: 8%;
-  background: radial-gradient(circle, rgba(182, 128, 194, 0.32) 0%, rgba(182, 128, 194, 0) 70%);
+  width: 52vw;
+  height: 52vw;
+  max-width: 660px;
+  max-height: 660px;
+  bottom: -18%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(142, 186, 232, 0.54) 0%, rgba(142, 186, 232, 0) 70%);
   animation: drift-2 22s ease-in-out infinite alternate;
 }
 
 .orb-3 {
-  width: 36vw;
-  height: 36vw;
-  max-width: 480px;
-  max-height: 480px;
-  top: 28%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 520px;
+  max-height: 520px;
+  top: 26%;
   left: 50%;
   transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 196, 158, 0.24) 0%, rgba(255, 196, 158, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
   animation: breathe 12s ease-in-out infinite;
 }
 
@@ -137,10 +103,10 @@ body {
   right: 0;
   z-index: 20;
   height: var(--nav-height);
-  background: rgba(34, 22, 42, 0.45);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(248, 251, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid rgba(122, 166, 214, 0.18);
 }
 
 .nav-inner {
@@ -210,8 +176,8 @@ body {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(122, 166, 214, 0.3);
+  background: rgba(255, 255, 255, 0.68);
   color: var(--text-secondary);
   font-family: var(--font-text);
   font-size: 11px;
@@ -225,13 +191,13 @@ body {
 }
 
 .nav-audio-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--text-primary);
 }
 
 .nav-audio-btn[aria-pressed="true"] {
   color: var(--accent);
-  border-color: rgba(255, 176, 138, 0.45);
+  border-color: rgba(61, 123, 189, 0.42);
 }
 
 .nav-wave {
@@ -276,14 +242,14 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(61, 123, 189, 0.24);
   transition:
     transform 0.3s var(--ease-apple),
     background-color 0.3s var(--ease-apple);
 }
 
 .section-dots .dot:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(61, 123, 189, 0.55);
   transform: scale(1.25);
 }
 
@@ -452,15 +418,15 @@ body {
 .music-button:focus-visible {
   box-shadow:
     var(--shadow-lg),
-    0 0 0 4px rgba(255, 176, 138, 0.3);
+    0 0 0 4px rgba(61, 123, 189, 0.24);
 }
 
 .music-icon {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #24192c;
+  background: var(--text-primary);
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -471,8 +437,8 @@ body {
 
 .music-button[aria-pressed="true"] .music-icon {
   background: var(--accent);
-  color: #24192c;
-  box-shadow: 0 0 22px rgba(255, 176, 138, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(61, 123, 189, 0.4);
 }
 
 .music-icon svg {
@@ -667,15 +633,15 @@ body {
 }
 
 .thumb-1 {
-  background: linear-gradient(135deg, rgba(255, 152, 118, 0.72) 0%, rgba(164, 114, 168, 0.72) 100%);
+  background: linear-gradient(135deg, #b5d1ee 0%, #eaf3fc 100%);
 }
 
 .thumb-2 {
-  background: linear-gradient(135deg, rgba(235, 138, 128, 0.72) 0%, rgba(118, 86, 146, 0.75) 100%);
+  background: linear-gradient(135deg, #9ec3e8 0%, #e1eefb 100%);
 }
 
 .thumb-3 {
-  background: linear-gradient(135deg, rgba(255, 184, 142, 0.68) 0%, rgba(142, 98, 152, 0.75) 100%);
+  background: linear-gradient(135deg, #c6dcf2 0%, #f3f8fe 100%);
 }
 
 .work-duration {
@@ -684,7 +650,7 @@ body {
   right: 8px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(24, 16, 32, 0.68);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   font-size: 11px;
   font-weight: 500;
@@ -807,14 +773,14 @@ body {
 }
 
 .primary-pill {
-  background: rgba(255, 249, 245, 0.94);
-  color: #24192c;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: var(--text-primary);
+  color: #ffffff;
+  border: 1px solid var(--text-primary);
 }
 
 .primary-pill:hover {
   transform: translateY(-1px);
-  background: #ffffff;
+  background: #333336;
 }
 
 .secondary-pill {
