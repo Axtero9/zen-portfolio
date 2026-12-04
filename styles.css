@@ -1,19 +1,19 @@
 :root {
-  --bg: #f3ede2;
-  --surface: rgba(250, 245, 237, 0.72);
-  --surface-hover: rgba(253, 250, 244, 0.92);
-  --text-primary: #26201a;
-  --text-secondary: #685c50;
-  --text-tertiary: #8c7f72;
-  --border: rgba(88, 69, 49, 0.1);
-  --border-strong: rgba(88, 69, 49, 0.18);
-  --accent: #8a684a;
-  --accent-soft: rgba(138, 104, 74, 0.18);
-  --shadow-sm: 0 2px 12px rgba(62, 46, 30, 0.05);
+  --bg: #2a1f33;
+  --surface: rgba(34, 24, 42, 0.42);
+  --surface-hover: rgba(46, 32, 56, 0.58);
+  --text-primary: #fff9f5;
+  --text-secondary: rgba(255, 242, 236, 0.82);
+  --text-tertiary: rgba(255, 232, 224, 0.62);
+  --border: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --accent: #ffb08a;
+  --accent-soft: rgba(255, 176, 138, 0.32);
+  --shadow-sm: 0 8px 24px rgba(16, 10, 24, 0.22);
   --shadow-lg:
-    0 20px 50px rgba(62, 46, 30, 0.09),
-    0 4px 14px rgba(62, 46, 30, 0.05),
-    inset 0 1px 0 rgba(255, 252, 246, 0.85);
+    0 24px 60px rgba(16, 10, 24, 0.38),
+    0 6px 18px rgba(16, 10, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
   --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
@@ -33,6 +33,11 @@ body {
   height: 100%;
   overflow: hidden;
   background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(46, 30, 58, 0.42) 0%, rgba(74, 42, 62, 0.25) 45%, rgba(36, 24, 48, 0.55) 100%),
+    url("bg.jpg");
+  background-size: cover;
+  background-position: center center;
   color: var(--text-primary);
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
@@ -64,7 +69,7 @@ body {
   max-height: 700px;
   top: -14%;
   left: 10%;
-  background: radial-gradient(circle, rgba(214, 190, 163, 0.72) 0%, rgba(214, 190, 163, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 168, 132, 0.35) 0%, rgba(255, 168, 132, 0) 70%);
   animation: drift-1 18s ease-in-out infinite alternate;
 }
 
@@ -75,7 +80,7 @@ body {
   max-height: 620px;
   bottom: -16%;
   right: 8%;
-  background: radial-gradient(circle, rgba(199, 174, 146, 0.65) 0%, rgba(199, 174, 146, 0) 70%);
+  background: radial-gradient(circle, rgba(182, 128, 194, 0.32) 0%, rgba(182, 128, 194, 0) 70%);
   animation: drift-2 22s ease-in-out infinite alternate;
 }
 
@@ -84,10 +89,10 @@ body {
   height: 36vw;
   max-width: 480px;
   max-height: 480px;
-  top: 30%;
+  top: 28%;
   left: 50%;
   transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(226, 211, 189, 0.65) 0%, rgba(226, 211, 189, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 196, 158, 0.24) 0%, rgba(255, 196, 158, 0) 70%);
   animation: breathe 12s ease-in-out infinite;
 }
 
@@ -99,10 +104,10 @@ body {
   right: 0;
   z-index: 20;
   height: var(--nav-height);
-  background: rgba(243, 237, 226, 0.78);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(88, 69, 49, 0.08);
+  background: rgba(34, 22, 42, 0.45);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .nav-inner {
@@ -173,7 +178,7 @@ body {
   padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.12);
   color: var(--text-secondary);
   font-family: var(--font-text);
   font-size: 11px;
@@ -187,13 +192,13 @@ body {
 }
 
 .nav-audio-btn:hover {
-  background: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.22);
   color: var(--text-primary);
 }
 
 .nav-audio-btn[aria-pressed="true"] {
   color: var(--accent);
-  border-color: rgba(138, 104, 74, 0.32);
+  border-color: rgba(255, 176, 138, 0.45);
 }
 
 .nav-wave {
@@ -238,14 +243,14 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(29, 29, 31, 0.2);
+  background: rgba(255, 255, 255, 0.3);
   transition:
     transform 0.3s var(--ease-apple),
     background-color 0.3s var(--ease-apple);
 }
 
 .section-dots .dot:hover {
-  background: rgba(29, 29, 31, 0.45);
+  background: rgba(255, 255, 255, 0.6);
   transform: scale(1.25);
 }
 
@@ -414,23 +419,27 @@ body {
 .music-button:focus-visible {
   box-shadow:
     var(--shadow-lg),
-    0 0 0 4px rgba(138, 104, 74, 0.24);
+    0 0 0 4px rgba(255, 176, 138, 0.3);
 }
 
 .music-icon {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--text-primary);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
+  color: #24192c;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background-color 0.4s var(--ease-apple);
+  transition:
+    background-color 0.4s var(--ease-apple),
+    box-shadow 0.4s var(--ease-apple);
 }
 
 .music-button[aria-pressed="true"] .music-icon {
   background: var(--accent);
+  color: #24192c;
+  box-shadow: 0 0 22px rgba(255, 176, 138, 0.65);
 }
 
 .music-icon svg {
@@ -625,15 +634,15 @@ body {
 }
 
 .thumb-1 {
-  background: linear-gradient(135deg, #dcc9b4 0%, #ede2d4 100%);
+  background: linear-gradient(135deg, rgba(255, 152, 118, 0.72) 0%, rgba(164, 114, 168, 0.72) 100%);
 }
 
 .thumb-2 {
-  background: linear-gradient(135deg, #d1bfa9 0%, #e9dfd1 100%);
+  background: linear-gradient(135deg, rgba(235, 138, 128, 0.72) 0%, rgba(118, 86, 146, 0.75) 100%);
 }
 
 .thumb-3 {
-  background: linear-gradient(135deg, #c9bca9 0%, #e4dccf 100%);
+  background: linear-gradient(135deg, rgba(255, 184, 142, 0.68) 0%, rgba(142, 98, 152, 0.75) 100%);
 }
 
 .work-duration {
@@ -642,7 +651,7 @@ body {
   right: 8px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(24, 16, 32, 0.68);
   backdrop-filter: blur(8px);
   font-size: 11px;
   font-weight: 500;
@@ -765,14 +774,14 @@ body {
 }
 
 .primary-pill {
-  background: var(--text-primary);
-  color: #ffffff;
-  border: 1px solid var(--text-primary);
+  background: rgba(255, 249, 245, 0.94);
+  color: #24192c;
+  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
 .primary-pill:hover {
   transform: translateY(-1px);
-  background: #3d332a;
+  background: #ffffff;
 }
 
 .secondary-pill {
