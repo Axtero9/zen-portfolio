@@ -177,55 +177,6 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// Fullscreen YouTube background player at max available resolution
-let ytPlayer = null;
-
-function loadYouTubeAPI() {
-  const tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-}
-
-window.onYouTubeIframeAPIReady = function () {
-  ytPlayer = new YT.Player("ytBgPlayer", {
-    videoId: "1FfWAbl1fy0",
-    playerVars: {
-      autoplay: 1,
-      mute: 1,
-      controls: 0,
-      showinfo: 0,
-      rel: 0,
-      loop: 1,
-      playlist: "1FfWAbl1fy0",
-      modestbranding: 1,
-      playsinline: 1,
-      disablekb: 1,
-      fs: 0,
-      iv_load_policy: 3,
-      vq: "highres",
-    },
-    events: {
-      onReady: (event) => {
-        event.target.mute();
-        if (typeof event.target.setPlaybackQuality === "function") {
-          event.target.setPlaybackQuality("highres");
-        }
-        event.target.playVideo();
-      },
-      onStateChange: (event) => {
-        if (event.data === YT.PlayerState.PLAYING && typeof event.target.setPlaybackQuality === "function") {
-          event.target.setPlaybackQuality("highres");
-        }
-        if (event.data === YT.PlayerState.ENDED) {
-          event.target.playVideo();
-        }
-      },
-    },
-  });
-};
-
-loadYouTubeAPI();
-
 // Copy email helper in Contact section
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 if (copyEmailBtn) {
