@@ -77,46 +77,74 @@
     <!-- 1. Hero / Website Head -->
     <section id="hero" class="snap-section hero" aria-label="Introduction">
       <div class="section-inner hero-content">
-        <p class="eyebrow">Video Editor · Visual Storyteller</p>
-        <h1 class="headline">Cut with stillness.</h1>
-        <p class="subhead">
-          Crafting calm, intentional films, commercials, and visual stories.
-        </p>
+        <div class="hero-stage">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Video Editor · Post-Production Studio</span>
+          </div>
 
-        <!-- Centered Music Button -->
-        <div class="music-stage">
-          <div class="pulse-ring" aria-hidden="true"></div>
-          <div class="pulse-ring pulse-ring-delayed" aria-hidden="true"></div>
+          <h1 class="headline">Cut with stillness.</h1>
+          <p class="subhead">
+            Crafting calm, intentional films, commercials, and visual stories with rhythm, color, and natural sound.
+          </p>
 
-          <button
-            id="musicToggle"
-            class="music-button"
-            type="button"
-            aria-pressed="false"
-            aria-label="Play calming ambient music"
-          >
-            <span class="music-icon" aria-hidden="true">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8.5 6.4c0-.8.88-1.28 1.55-.84l8.4 5.6a1 1 0 0 1 0 1.68l-8.4 5.6A1 1 0 0 1 8.5 17.6V6.4z" />
-              </svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="7" y="6" width="3.5" height="12" rx="1.5" />
-                <rect x="13.5" y="6" width="3.5" height="12" rx="1.5" />
-              </svg>
-            </span>
+          <!-- Centered Music Button -->
+          <div class="music-stage">
+            <div class="pulse-ring" aria-hidden="true"></div>
+            <div class="pulse-ring pulse-ring-delayed" aria-hidden="true"></div>
 
-            <span class="music-label">
-              <span class="label-title">Ambient Sound</span>
-              <span class="label-state" id="musicState">Tap to listen</span>
-            </span>
+            <button
+              id="musicToggle"
+              class="music-button"
+              type="button"
+              aria-pressed="false"
+              aria-label="Play calming ambient music"
+            >
+              <span class="music-icon" aria-hidden="true">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.5 6.4c0-.8.88-1.28 1.55-.84l8.4 5.6a1 1 0 0 1 0 1.68l-8.4 5.6A1 1 0 0 1 8.5 17.6V6.4z" />
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="7" y="6" width="3.5" height="12" rx="1.5" />
+                  <rect x="13.5" y="6" width="3.5" height="12" rx="1.5" />
+                </svg>
+              </span>
 
-            <span class="wave-bars" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-          </button>
+              <span class="music-label">
+                <span class="label-title">Ambient Sound</span>
+                <span class="label-state" id="musicState">Tap to listen</span>
+              </span>
+
+              <span class="wave-bars" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#work" class="primary-pill">Explore Selected Cuts</a>
+            <a href="#contact" class="secondary-pill">Book a Project</a>
+          </div>
+
+          <div class="hero-footer-bar">
+            <div class="hero-meta-item">
+              <span class="meta-k">Disciplines</span>
+              <span class="meta-v">Edit · Color · Sound</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <span class="meta-k">Experience</span>
+              <span class="meta-v">6+ Years · 40+ Films</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <span class="meta-k">Availability</span>
+              <span class="meta-v">Open for 2026</span>
+            </div>
+          </div>
         </div>
 
         <a href="#about" class="scroll-hint" aria-label="Scroll to About me">
