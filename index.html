@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stillness — Video Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient light field -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Minimal Apple-style frosted top bar -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Stillness Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Stillness</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about" data-section="about">About me</a>
+        <a href="#work" data-section="work">Work</a>
+        <a href="#services" data-section="services">Services</a>
+        <a href="#tools" data-section="tools">Tools</a>
+        <a href="#contact" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Compact nav audio indicator so user can toggle from any section -->
+      <button
+        id="navMusicToggle"
+        class="nav-audio-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle ambient music"
+        title="Toggle ambient music"
+      >
+        <span class="nav-wave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="nav-audio-text">Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side section progress dots -->
+  <aside class="section-dots" aria-label="Section navigation">
+    <a href="#hero" class="dot is-active" data-section="hero" aria-label="Home"></a>
+    <a href="#about" class="dot" data-section="about" aria-label="About me"></a>
+    <a href="#work" class="dot" data-section="work" aria-label="Work"></a>
+    <a href="#services" class="dot" data-section="services" aria-label="Services"></a>
+    <a href="#tools" class="dot" data-section="tools" aria-label="Tools"></a>
+    <a href="#contact" class="dot" data-section="contact" aria-label="Contact"></a>
+  </aside>
+
+  <!-- Scroll-by-scroll container -->
+  <main id="snapContainer" class="snap-container">
+
+    <!-- 1. Hero / Website Head -->
+    <section id="hero" class="snap-section hero" aria-label="Introduction">
+      <div class="section-inner hero-content">
+        <p class="eyebrow">Video Editor · Visual Storyteller</p>
+        <h1 class="headline">Cut with stillness.</h1>
+        <p class="subhead">
+          Crafting calm, intentional films, commercials, and visual stories.
+        </p>
+
+        <!-- Centered Music Button -->
+        <div class="music-stage">
+          <div class="pulse-ring" aria-hidden="true"></div>
+          <div class="pulse-ring pulse-ring-delayed" aria-hidden="true"></div>
+
+          <button
+            id="musicToggle"
+            class="music-button"
+            type="button"
+            aria-pressed="false"
+            aria-label="Play calming ambient music"
+          >
+            <span class="music-icon" aria-hidden="true">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.5 6.4c0-.8.88-1.28 1.55-.84l8.4 5.6a1 1 0 0 1 0 1.68l-8.4 5.6A1 1 0 0 1 8.5 17.6V6.4z" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="7" y="6" width="3.5" height="12" rx="1.5" />
+                <rect x="13.5" y="6" width="3.5" height="12" rx="1.5" />
+              </svg>
+            </span>
+
+            <span class="music-label">
+              <span class="label-title">Ambient Sound</span>
+              <span class="label-state" id="musicState">Tap to listen</span>
+            </span>
+
+            <span class="wave-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Scroll to About me">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. About me -->
+    <section id="about" class="snap-section" aria-label="About me">
+      <div class="section-inner about-layout">
+        <p class="eyebrow">About me</p>
+        <h2 class="section-title">Editing is knowing what to leave out.</h2>
+        <p class="section-body">
+          I’m an independent video editor focused on quiet pacing, natural sound, and emotional clarity.
+          Whether shaping a 60-second launch film or a documentary short, I let every frame breathe.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-pill">
+            <span class="stat-value">6+ Years</span>
+            <span class="stat-label">Post-Production</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">40+</span>
+            <span class="stat-label">Films &amp; Campaigns</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">4K / RAW</span>
+            <span class="stat-label">Color &amp; Finishing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Work -->
+    <section id="work" class="snap-section" aria-label="Work">
+      <div class="section-inner">
+        <p class="eyebrow">Work</p>
+        <h2 class="section-title">Selected cuts.</h2>
+
+        <div class="work-grid">
+          <article class="glass-card work-card">
+            <div class="work-thumb thumb-1" aria-hidden="true">
+              <span class="work-duration">02:14</span>
+            </div>
+            <div class="work-meta">
+              <span class="work-tag">Brand Film</span>
+              <h3>Solitude in Form</h3>
+              <p>Offline edit, rhythm &amp; ambient sound design.</p>
+            </div>
+          </article>
+
+          <article class="glass-card work-card">
+            <div class="work-thumb thumb-2" aria-hidden="true">
+              <span class="work-duration">01:30</span>
+            </div>
+            <div class="work-meta">
+              <span class="work-tag">Product Launch</span>
+              <h3>Monolith Series</h3>
+              <p>Editorial pacing, color grade &amp; mastering.</p>
+            </div>
+          </article>
+
+          <article class="glass-card work-card">
+            <div class="work-thumb thumb-3" aria-hidden="true">
+              <span class="work-duration">08:45</span>
+            </div>
+            <div class="work-meta">
+              <span class="work-tag">Documentary Short</span>
+              <h3>Still Water</h3>
+              <p>Narrative assembly &amp; dialogue mix.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services -->
+    <section id="services" class="snap-section" aria-label="Services">
+      <div class="section-inner">
+        <p class="eyebrow">Services</p>
+        <h2 class="section-title">From raw rushes to final master.</h2>
+
+        <div class="services-grid">
+          <div class="glass-card service-card">
+            <h3>Narrative &amp; Commercial Editing</h3>
+            <p>Intentional story structure, clean transitions, and unhurried pacing.</p>
+          </div>
+          <div class="glass-card service-card">
+            <h3>Color Grading</h3>
+            <p>Natural skin tones, filmic contrast, and cohesive visual mood.</p>
+          </div>
+          <div class="glass-card service-card">
+            <h3>Sound Design &amp; Mix</h3>
+            <p>Subtle foley, spatial ambience, and clear, balanced dialogue.</p>
+          </div>
+          <div class="glass-card service-card">
+            <h3>Titles &amp; Finishing</h3>
+            <p>Minimalist typography, motion clean-up, and multi-format delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tools -->
+    <section id="tools" class="snap-section" aria-label="Tools">
+      <div class="section-inner">
+        <p class="eyebrow">Tools</p>
+        <h2 class="section-title">Precision instruments.</h2>
+        <p class="section-body tools-sub">
+          A streamlined post-production workflow built on industry-standard tools.
+        </p>
+
+        <div class="tools-grid">
+          <div class="glass-card tool-item">
+            <span class="tool-name">DaVinci Resolve Studio</span>
+            <span class="tool-role">Editing &amp; Color</span>
+          </div>
+          <div class="glass-card tool-item">
+            <span class="tool-name">Final Cut Pro</span>
+            <span class="tool-role">Fast-Turnaround</span>
+          </div>
+          <div class="glass-card tool-item">
+            <span class="tool-name">Adobe Premiere Pro</span>
+            <span class="tool-role">Commercial &amp; Long-Form</span>
+          </div>
+          <div class="glass-card tool-item">
+            <span class="tool-name">After Effects</span>
+            <span class="tool-role">Minimal Motion &amp; Titles</span>
+          </div>
+          <div class="glass-card tool-item">
+            <span class="tool-name">Fairlight / Audition</span>
+            <span class="tool-role">Sound &amp; Mastering</span>
+          </div>
+          <div class="glass-card tool-item">
+            <span class="tool-name">Frame.io</span>
+            <span class="tool-role">Client Review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact" class="snap-section" aria-label="Contact">
+      <div class="section-inner contact-layout">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let’s shape your next film.</h2>
+        <p class="section-body">
+          Available for select commercial, documentary, and brand projects worldwide.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:hello@stillness.studio" class="primary-pill">
+            hello@stillness.studio
+          </a>
+          <button id="copyEmailBtn" class="secondary-pill" type="button">
+            Copy email
+          </button>
+        </div>
+
+        <div class="social-links" aria-label="Social links">
+          <a href="#contact">Vimeo</a>
+          <a href="#contact">YouTube</a>
+          <a href="#contact">Instagram</a>
+          <a href="#contact">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
