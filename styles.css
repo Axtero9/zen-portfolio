@@ -718,12 +718,47 @@ body {
 }
 
 /* 3. Work */
+.work-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.work-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(24, 26, 29, 0.48);
+  color: var(--text-secondary);
+  font-family: var(--font-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-apple),
+    color 0.25s var(--ease-apple),
+    border-color 0.25s var(--ease-apple);
+}
+
+.work-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.work-tab.is-active {
+  background: var(--text-primary);
+  color: #16181a;
+  border-color: var(--text-primary);
+}
+
 .work-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 24px;
+  margin-top: 18px;
 }
 
 .work-card {
@@ -739,6 +774,14 @@ body {
   border-radius: 12px;
   margin-bottom: 12px;
   overflow: hidden;
+  background: #101214;
+}
+
+.work-thumb iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 .thumb-1 {
