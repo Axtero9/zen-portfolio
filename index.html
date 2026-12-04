@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Stillness — Video Editor</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Fullscreen looping background video -->
@@ -189,40 +189,15 @@
         <p class="eyebrow">Work</p>
         <h2 class="section-title">Selected cuts.</h2>
 
-        <div class="work-grid">
-          <article class="glass-card work-card">
-            <div class="work-thumb thumb-1" aria-hidden="true">
-              <span class="work-duration">02:14</span>
-            </div>
-            <div class="work-meta">
-              <span class="work-tag">Brand Film</span>
-              <h3>Solitude in Form</h3>
-              <p>Offline edit, rhythm &amp; ambient sound design.</p>
-            </div>
-          </article>
-
-          <article class="glass-card work-card">
-            <div class="work-thumb thumb-2" aria-hidden="true">
-              <span class="work-duration">01:30</span>
-            </div>
-            <div class="work-meta">
-              <span class="work-tag">Product Launch</span>
-              <h3>Monolith Series</h3>
-              <p>Editorial pacing, color grade &amp; mastering.</p>
-            </div>
-          </article>
-
-          <article class="glass-card work-card">
-            <div class="work-thumb thumb-3" aria-hidden="true">
-              <span class="work-duration">08:45</span>
-            </div>
-            <div class="work-meta">
-              <span class="work-tag">Documentary Short</span>
-              <h3>Still Water</h3>
-              <p>Narrative assembly &amp; dialogue mix.</p>
-            </div>
-          </article>
+        <div class="work-tabs" role="tablist" aria-label="Portfolio categories">
+          <button class="work-tab is-active" type="button" role="tab" aria-selected="true" data-cat="music">Music Videos</button>
+          <button class="work-tab" type="button" role="tab" aria-selected="false" data-cat="fashion">AI Fashion</button>
+          <button class="work-tab" type="button" role="tab" aria-selected="false" data-cat="motion">AI Visual &amp; Motion</button>
+          <button class="work-tab" type="button" role="tab" aria-selected="false" data-cat="commercial">AI Commercial</button>
+          <button class="work-tab" type="button" role="tab" aria-selected="false" data-cat="story">Visual Storytelling</button>
         </div>
+
+        <div id="workGrid" class="work-grid"></div>
       </div>
     </section>
 
@@ -320,6 +295,6 @@
 
   </main>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
