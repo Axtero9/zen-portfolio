@@ -1,23 +1,23 @@
 :root {
-  --bg: #16181a;
-  --surface: rgba(18, 20, 22, 0.58);
-  --surface-hover: rgba(26, 28, 32, 0.76);
-  --text-primary: #f7f7f8;
-  --text-secondary: rgba(245, 245, 247, 0.88);
-  --text-tertiary: rgba(235, 235, 240, 0.7);
-  --border: rgba(255, 255, 255, 0.2);
-  --border-strong: rgba(255, 255, 255, 0.36);
-  --accent: #f2f2f7;
-  --accent-soft: rgba(255, 255, 255, 0.28);
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.26);
+  --bg: #1e2022;
+  --surface: rgba(24, 26, 29, 0.68);
+  --surface-hover: rgba(34, 37, 41, 0.84);
+  --text-primary: #f6f4ef;
+  --text-secondary: rgba(236, 233, 226, 0.86);
+  --text-tertiary: rgba(210, 207, 200, 0.68);
+  --border: rgba(246, 244, 239, 0.16);
+  --border-strong: rgba(246, 244, 239, 0.32);
+  --accent: #e5dfd3;
+  --accent-soft: rgba(229, 223, 211, 0.28);
+  --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.28);
   --shadow-lg:
-    0 24px 60px rgba(0, 0, 0, 0.42),
-    0 6px 18px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 28px 70px rgba(0, 0, 0, 0.48),
+    0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
   --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
   --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
-  --nav-height: 52px;
+  --nav-height: 60px;
 }
 
 *,
@@ -113,18 +113,21 @@ body {
   animation: breathe 12s ease-in-out infinite;
 }
 
-/* Minimal Apple-like frosted navigation bar */
+/* Minimal Apple-like floating frosted navigation bar */
 .top-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 28px));
   z-index: 20;
-  height: var(--nav-height);
-  background: rgba(16, 18, 20, 0.56);
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(24, 26, 29, 0.62);
   backdrop-filter: saturate(180%) blur(24px);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(246, 244, 239, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
 }
 
 .nav-inner {
@@ -378,13 +381,96 @@ body {
   max-width: 560px;
 }
 
+/* 1. Fuller Hero Stage */
+.hero-stage {
+  width: 100%;
+  max-width: 740px;
+  padding: 36px 32px 28px;
+  border-radius: 28px;
+  background: rgba(20, 22, 25, 0.62);
+  backdrop-filter: saturate(180%) blur(26px);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(246, 244, 239, 0.14);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-footer-bar {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgba(246, 244, 239, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.meta-v {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.hero-meta-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(246, 244, 239, 0.14);
+}
+
 /* 1. Hero Music Button */
 .music-stage {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 
 .pulse-ring {
@@ -881,7 +967,47 @@ body {
   }
 
   .snap-section {
-    padding: calc(var(--nav-height) + 12px) 20px 18px;
+    padding: calc(var(--nav-height) + 12px) 16px 16px;
+  }
+
+  .hero-stage {
+    padding: 24px 18px 20px;
+    border-radius: 22px;
+    margin-bottom: 10px;
+  }
+
+  .hero-badge {
+    font-size: 10.5px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+
+  .subhead {
+    margin-bottom: 22px;
+  }
+
+  .music-stage {
+    margin-bottom: 18px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hero-actions .primary-pill,
+  .hero-actions .secondary-pill {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  .hero-footer-bar {
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .meta-v {
+    font-size: 11.5px;
   }
 
   .work-grid {
