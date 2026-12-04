@@ -113,7 +113,7 @@ body {
   animation: breathe 12s ease-in-out infinite;
 }
 
-/* Minimal Apple-like floating frosted navigation bar */
+/* Minimal Apple-like floating Liquid Glass navigation bar */
 .top-nav {
   position: fixed;
   top: 12px;
@@ -123,11 +123,14 @@ body {
   z-index: 20;
   height: 48px;
   border-radius: 999px;
-  background: rgba(24, 26, 29, 0.62);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border: 1px solid rgba(246, 244, 239, 0.16);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1);
 }
 
 .nav-inner {
@@ -381,17 +384,26 @@ body {
   max-width: 560px;
 }
 
-/* 1. Fuller Hero Stage */
+/* 1. Fuller Hero Stage (Liquid Glass) */
 .hero-stage {
   width: 100%;
   max-width: 740px;
   padding: 36px 32px 28px;
   border-radius: 28px;
-  background: rgba(20, 22, 25, 0.62);
-  backdrop-filter: saturate(180%) blur(26px);
-  -webkit-backdrop-filter: saturate(180%) blur(26px);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 52%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.36),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 1px 0 1px rgba(255, 255, 255, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -663,24 +675,26 @@ body {
   height: 16px;
 }
 
-/* Shared Glass Card */
+/* Shared Liquid Glass Card */
 .glass-card {
-  background: var(--surface);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 20px;
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.38);
   transition:
     transform 0.35s var(--ease-apple),
-    background-color 0.35s var(--ease-apple),
+    background 0.35s var(--ease-apple),
     border-color 0.35s var(--ease-apple);
 }
 
 .glass-card:hover {
   transform: translateY(-2px);
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 /* 2. About me */
